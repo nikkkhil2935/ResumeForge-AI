@@ -1,0 +1,30 @@
+name: Extension manifest validation
+on:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  extension:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --check popup.js && node --check content.js && node --check background.js
+      - run: |
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import fs from 'node:fs';
+          const manifest = JSON.parse(fs.readFileSync('manifest.json', 'utf8'));
+          assert.equal(manifest.manifest_version, 3);
+          assert.ok(!manifest.content_scripts?.length);
+          assert.ok(manifest.permissions.includes('activeTab'));
+          assert.ok(manifest.permissions.includes('scripting'));
+          assert.ok(fs.existsSync('content.js'));
+          const popup = fs.readFileSync('popup.js', 'utf8');
+          assert.match(popup, /chrome\.scripting\.executeScript/);
+          assert.match(popup, /files:\s*\['content\.js'\]/);
+          JS
