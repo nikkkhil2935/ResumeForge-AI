@@ -667,24 +667,25 @@ function displayResult(result) {
     resultText.textContent = lines.join('\n');
   }
 
-  if (result.key_changes?.length) {
+  analysisCards.replaceChildren();
+  if (Array.isArray(result.key_changes) && result.key_changes.length) {
     const cardsHtml = `
       <div class="analysis-card">
         <div class="card-title">Key Changes</div>
         <ul style="margin-left: 14px; font-size: 12px;">
-          ${result.key_changes.map(c => `<li style="margin-bottom: 6px;">${c}</li>`).join('')}
+          ${result.key_changes.map(c => `<li style="margin-bottom: 6px;">${escapeHtml(c)}</li>`).join('')}
         </ul>
       </div>
       <div class="analysis-card">
         <div class="card-title">Matched Keywords</div>
         <div style="display: flex; flex-wrap: wrap; gap: 6px; font-size: 11px;">
-          ${result.matched_keywords?.map(kw => `<span style="background: #FFE5D9; color: #FF4D26; padding: 4px 8px; border-radius: 3px;">${kw}</span>`).join('')}
+          ${(Array.isArray(result.matched_keywords) ? result.matched_keywords : []).map(kw => `<span style="background: #FFE5D9; color: #FF4D26; padding: 4px 8px; border-radius: 3px;">${escapeHtml(kw)}</span>`).join('')}
         </div>
       </div>
-      ${result.missing_skills?.length ? `<div class="analysis-card">
+      ${Array.isArray(result.missing_skills) && result.missing_skills.length ? `<div class="analysis-card">
         <div class="card-title">Missing Skills (Learn Optional)</div>
         <ul style="margin-left: 14px; font-size: 12px;">
-          ${result.missing_skills.map(s => `<li style="margin-bottom: 4px; color: #666;">${s}</li>`).join('')}
+          ${result.missing_skills.map(s => `<li style="margin-bottom: 4px; color: #666;">${escapeHtml(s)}</li>`).join('')}
         </ul>
       </div>` : ''}
     `;
