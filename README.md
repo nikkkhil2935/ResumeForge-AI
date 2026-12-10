@@ -25,7 +25,7 @@ Powered by Groq + LLaMA 3.3 70B. Beat the ATS. Land more interviews.
 - 🔑 **Keyword injection** — exact JD keywords woven in naturally
 - 📋 **Analysis tab** — see every change made + missing skills
 - 📥 **Export as PDF** — clean print-ready resume with one click
-- 🔒 **100% private** — no server, API key stored locally only
+- 🔒 **Local PDF parsing** — tailoring sends resume and job-description text to your selected AI provider
 
 ---
 
@@ -128,7 +128,7 @@ Good first issues: more job site scrapers, DOCX export, resume diff view, multi-
 
 ## 🔒 Privacy
 
-Your resume and API key never touch any third-party server. All AI calls go directly from your browser to Groq's API. Key stored in `chrome.storage.local` only.
+PDF parsing happens locally in the browser. When you request AI tailoring, the extension sends your extracted resume text and job-description text directly to the selected provider (Google Gemini, OpenAI, Groq, or Anthropic), using your API key for authentication. Provider processing and retention are subject to that provider's terms and privacy policies. The API key is stored in `chrome.storage.local`; structured resume preview data may also be stored there. Avoid submitting sensitive information you do not want the provider to process.
 
 ---
 
